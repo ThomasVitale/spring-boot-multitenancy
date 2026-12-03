@@ -1,8 +1,8 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.1.2'
+	id 'org.springframework.boot' version '4.2.0'
 	id 'io.spring.dependency-management' version '1.1.7'
-	id 'org.cyclonedx.bom' version '3.5.1'
+	id 'org.cyclonedx.bom' version '3.6.1'
 }
 
 group = 'com.thomasvitale'
@@ -22,7 +22,7 @@ repositories {
 }
 
 ext {
-	set('arconiaVersion', "0.32.0")
+	set('arconiaVersion', "0.34.0")
 }
 
 dependencies {
@@ -40,15 +40,16 @@ dependencies {
 	implementation 'io.arconia:arconia-multitenancy-web-spring-boot-starter'
 
 	implementation 'io.arconia:arconia-opentelemetry-spring-boot-starter'
-	implementation 'io.arconia:arconia-opentelemetry-semantic-conventions'
 	implementation 'net.ttddyy.observation:datasource-micrometer-spring-boot'
 	implementation 'net.ttddyy.observation:datasource-micrometer-opentelemetry'
-	
+
+    developmentOnly 'io.arconia:arconia-dev'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-lgtm'
 	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-keycloak'
 	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-postgresql'
 
+    testImplementation "io.arconia:arconia-opentelemetry-spring-boot-starter-test"
     testImplementation "org.springframework.boot:spring-boot-starter-actuator-test"
     testImplementation "org.springframework.boot:spring-boot-starter-cache-test"
     testImplementation "org.springframework.boot:spring-boot-starter-data-jpa-test"

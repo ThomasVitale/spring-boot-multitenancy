@@ -1,8 +1,8 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.1.2'
+    id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
-    id 'org.cyclonedx.bom' version '3.5.1'
+    id 'org.cyclonedx.bom' version '3.6.1'
 }
 
 group = 'com.thomasvitale'
@@ -32,16 +32,17 @@ dependencies {
     implementation 'io.arconia:arconia-multitenancy-web-spring-boot-starter'
 
 	implementation 'io.arconia:arconia-opentelemetry-spring-boot-starter'
-	implementation 'io.arconia:arconia-opentelemetry-semantic-conventions'
     implementation 'io.arconia:arconia-opentelemetry-ai-semantic-conventions'
 	implementation 'net.ttddyy.observation:datasource-micrometer-spring-boot'
     implementation 'net.ttddyy.observation:datasource-micrometer-opentelemetry'
 
+    developmentOnly 'io.arconia:arconia-dev'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-lgtm'
 	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-ollama'
 	testAndDevelopmentOnly 'io.arconia:arconia-dev-services-postgresql'
 
+    testImplementation "io.arconia:arconia-opentelemetry-spring-boot-starter-test"
     testImplementation "org.springframework.boot:spring-boot-starter-actuator-test"
     testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
     
@@ -50,8 +51,8 @@ dependencies {
 
 dependencyManagement {
 	imports {
-		mavenBom "io.arconia:arconia-bom:0.32.0"
-		mavenBom "org.springframework.ai:spring-ai-bom:2.0.2"
+		mavenBom "io.arconia:arconia-bom:0.34.0"
+		mavenBom "org.springframework.ai:spring-ai-bom:2.1.0"
 	}
 }
 
